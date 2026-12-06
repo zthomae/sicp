@@ -1,0 +1,6 @@
+(define (solve-2nd a b dt y0 dy0)
+  (let ((y '()) (dy '()) (ddy '()))
+    (set! y (integral (delay dy) y0 dt))
+    (set! dy (integral (delay ddy) dy0 dt))
+    (set! ddy (add-streams (scale-stream dy a) (scale-stream y b)))
+    y))

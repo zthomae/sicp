@@ -1,0 +1,5 @@
+(define (make-joint account old-pw new-pw)
+  (lambda (pw m)
+    (if (eq? pw new-pw)
+        (account old-pw m)
+        (lambda (x) "Incorrect password"))))

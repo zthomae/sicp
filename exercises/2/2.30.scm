@@ -1,0 +1,10 @@
+(define (square-tree-direct tree)
+  (cond ((null? tree) nil)
+        ((not (pair? tree)) (square tree))
+        (else (cons (square-tree-direct (car tree))
+                    (square-tree-direct (cdr tree))))))
+
+(define (square-tree-map tree)
+  (map (lambda (sub)
+         (if (pair? sub) (square-tree-map sub) (square sub)))
+       tree))

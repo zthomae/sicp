@@ -1,0 +1,8 @@
+(define (let*->nested-lets exp)
+  (let ((bindings (cadr exp))
+        (body (cddr exp)))
+    (define (expand bs)
+      (cond ((null? bs) (cons 'let (cons '() body)))
+            ((null? (cdr bs)) (cons 'let (cons (list (car bs)) body)))
+            (else (list 'let (list (car bs)) (expand (cdr bs))))))
+    (expand bindings)))

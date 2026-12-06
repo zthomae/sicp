@@ -1,0 +1,5 @@
+(check-output (define x (list 1 2 3)) #:no-output)
+(check-output (define y (list 4 5 6)) #:no-output)
+(check-output (append x y) (1 2 3 4 5 6))
+(check-output (cons x y) ((1 2 3) 4 5 6))
+(check-output (list x y) ((1 2 3) (4 5 6)))

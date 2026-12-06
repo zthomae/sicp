@@ -1,0 +1,17 @@
+(check-output (define (fold-right op initial sequence)
+                (if (null? sequence)
+                    initial
+                    (op (car sequence)
+                        (fold-right op initial (cdr sequence)))))
+              #:no-output)
+(check-output (define (fold-left op initial sequence)
+                (define (iter result rest)
+                  (if (null? rest)
+                      result
+                      (iter (op result (car rest)) (cdr rest))))
+                (iter initial sequence))
+              #:no-output)
+(check-output (fold-right / 1 (list 1 2 3)) 3/2)
+(check-output (fold-left / 1 (list 1 2 3)) 1/6)
+(check-output (fold-right list nil (list 1 2 3)) (1 (2 (3 ()))))
+(check-output (fold-left list nil (list 1 2 3)) (((() 1) 2) 3))

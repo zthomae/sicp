@@ -1,0 +1,13 @@
+(define (let->combination exp)
+  (if (symbol? (cadr exp))
+      (let ((name (cadr exp))
+            (bindings (caddr exp))
+            (body (cdddr exp)))
+        (list 'let
+              (list (list name ''*unassigned*))
+              (list 'set! name (make-lambda (map car bindings) body))
+              (cons name (map cadr bindings))))
+      (let ((bindings (cadr exp))
+            (body (cddr exp)))
+        (cons (make-lambda (map car bindings) body)
+              (map cadr bindings)))))

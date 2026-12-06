@@ -1,0 +1,13 @@
+(define (make-unbound! var env)
+  (let ((frame (first-frame env)))
+    (define (remove-binding vars vals)
+      (cond ((null? vars) (cons '() '()))
+            ((eq? var (car vars)) (cons (cdr vars) (cdr vals)))
+            (else
+             (let ((rest (remove-binding (cdr vars) (cdr vals))))
+               (cons (cons (car vars) (car rest))
+                     (cons (car vals) (cdr rest)))))))
+    (let ((updated (remove-binding (frame-variables frame) (frame-values frame))))
+      (set-car! frame (car updated))
+      (set-cdr! frame (cdr updated))
+      'ok)))

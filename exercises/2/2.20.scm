@@ -1,0 +1,8 @@
+(define (same-parity first . rest)
+  (define parity (remainder first 2))
+  (define (filter-parity items)
+    (cond ((null? items) '())
+          ((= (remainder (car items) 2) parity)
+           (cons (car items) (filter-parity (cdr items))))
+          (else (filter-parity (cdr items)))))
+  (cons first (filter-parity rest)))

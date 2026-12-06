@@ -1,0 +1,12 @@
+(define (install-deriv-package)
+  (define (deriv-sum operands var)
+    (make-sum (deriv (car operands) var)
+              (deriv (cadr operands) var)))
+  (define (deriv-product operands var)
+    (make-sum (make-product (car operands) (deriv (cadr operands) var))
+              (make-product (deriv (car operands) var) (cadr operands))))
+  (put 'deriv '+ deriv-sum)
+  (put 'deriv '* deriv-product)
+  'done)
+
+(install-deriv-package)

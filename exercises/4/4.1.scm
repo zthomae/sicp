@@ -1,0 +1,11 @@
+(define (list-of-values-lr eval-fn exps env)
+  (if (no-operands? exps)
+      '()
+      (let ((first (eval-fn (first-operand exps) env)))
+        (cons first (list-of-values-lr eval-fn (rest-operands exps) env)))))
+
+(define (list-of-values-rl eval-fn exps env)
+  (if (no-operands? exps)
+      '()
+      (let ((rest (list-of-values-rl eval-fn (rest-operands exps) env)))
+        (cons (eval-fn (first-operand exps) env) rest))))

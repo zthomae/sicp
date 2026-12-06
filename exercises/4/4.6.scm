@@ -1,0 +1,5 @@
+(define (let->combination exp)
+  (let ((bindings (cadr exp))
+        (body (cddr exp)))
+    (cons (make-lambda (map car bindings) body)
+          (map cadr bindings))))

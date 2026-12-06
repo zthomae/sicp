@@ -1,0 +1,5 @@
+(define (analyze-let exp analyze-fn)
+  (let ((bindings (cadr exp))
+        (body (cddr exp)))
+    (analyze-fn (cons (make-lambda (map car bindings) body)
+                      (map cadr bindings)))))

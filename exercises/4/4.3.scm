@@ -1,0 +1,15 @@
+(put 'eval 'quote (lambda (exp env) (cadr exp)))
+(put 'eval 'if (lambda (exp env)
+                 (if (mc-eval (cadr exp) env)
+                     (mc-eval (caddr exp) env)
+                     (if (null? (cdddr exp)) false (mc-eval (cadddr exp) env)))))
+
+(define (mc-eval exp env)
+  (cond ((self-evaluating? exp) exp)
+        ((variable? exp) (lookup-variable-value exp env))
+        ((pair? exp)
+         (let ((handler (get 'eval (car exp))))
+           (if handler
+               (handler exp env)
+               (error "Unknown expression type"))))
+        (else (error "Unknown expression type"))))

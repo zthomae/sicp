@@ -1,0 +1,7 @@
+(check-output (list 'a 'b 'c) (a b c))
+(check-output (list (list 'george)) ((george)))
+(check-output (cdr '((x1 x2) (y1 y2))) ((y1 y2)))
+(check-output (cadr '((x1 x2) (y1 y2))) (y1 y2))
+(check-output (pair? (car '(a short list))) #f)
+(check-output (memq 'red '((red shoes) (blue socks))) #f)
+(check-output (memq 'red '(red shoes blue socks)) (red shoes blue socks))

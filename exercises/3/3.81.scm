@@ -1,0 +1,13 @@
+(define (rand-stream requests init)
+  (define (step reqs seed)
+    (if (stream-null? reqs)
+        the-empty-stream
+        (let ((req (stream-car reqs)))
+          (cond ((eq? req 'generate)
+                 (let ((next (rand-update seed)))
+                   (cons-stream next (step (stream-cdr reqs) next))))
+                ((and (pair? req) (eq? (car req) 'reset))
+                 (let ((new-seed (cadr req)))
+                   (cons-stream new-seed (step (stream-cdr reqs) new-seed))))
+                (else (error "Unknown request"))))))
+  (step requests init))

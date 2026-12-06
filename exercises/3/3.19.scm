@@ -1,0 +1,7 @@
+(define (has-cycle? x)
+  (define (step p) (if (pair? p) (cdr p) '()))
+  (define (loop slow fast)
+    (cond ((or (not (pair? fast)) (not (pair? (cdr fast)))) false)
+          ((eq? slow fast) true)
+          (else (loop (step slow) (step (step fast))))))
+  (if (not (pair? x)) false (loop x (step x))))

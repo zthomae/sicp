@@ -1,0 +1,6 @@
+(define (estimate-integral-stream P x1 x2 y1 y2)
+  (define (experiments)
+    (cons-stream (P (random-in-range x1 x2) (random-in-range y1 y2))
+                 (experiments)))
+  (scale-stream (monte-carlo (experiments) 0 0)
+                (* (- x2 x1) (- y2 y1))))

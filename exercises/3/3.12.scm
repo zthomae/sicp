@@ -1,0 +1,8 @@
+(check-output (define (last-pair x) (if (null? (cdr x)) x (last-pair (cdr x)))) #:no-output)
+(check-output (define (append! x y) (set-cdr! (last-pair x) y) x) #:no-output)
+(check-output (define x (list 'a 'b)) #:no-output)
+(check-output (define y (list 'c 'd)) #:no-output)
+(check-output (define z (append x y)) #:no-output)
+(check-output (cdr x) (b))
+(check-output (define w (append! x y)) #:no-output)
+(check-output (cdr x) (b c d))
